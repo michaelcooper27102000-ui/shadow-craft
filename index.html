@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>shadow-craft</title>
+  <style>
+    :root { --bg:#f7f5f0; --card:#ffffff; --fg:#1e242b; --muted:#5c6670; --accent:#c2410c; --border:#ded9ce; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Georgia,serif; background:var(--bg); color:var(--fg); padding:32px 16px; }
+    main { max-width:680px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
+    h1 { margin:0 0 6px; font-size:1.45rem; }
+    p { margin:0 0 18px; color:var(--muted); }
+    label { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; font-size:0.86rem; color:var(--muted); }
+    input, textarea { background:var(--bg); color:var(--fg); border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-size:0.95rem; font-family:inherit; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; margin-bottom:12px; }
+    pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px; overflow:auto; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>shadow-craft</h1>
+    <p>Multi-layer soft CSS box-shadow tuner</p>
+    <label>Elevation (1-5)<input id="elv" type="range" min="1" max="5" value="2" /></label><pre id="out"></pre>
+  </main>
+  <script>
+    function go(){const e=+elv.value;out.textContent=`box-shadow: 0 ${e*2}px ${e*6}px rgba(15, 23, 42, ${(0.06+e*0.03).toFixed(2)}), 0 1px 2px rgba(15, 23, 42, 0.06);`;}elv.oninput=go;go();
+  </script>
+</body>
+</html>
